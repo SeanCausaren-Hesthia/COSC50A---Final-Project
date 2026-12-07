@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c1524">
+  <meta name="description" content="Practice formal proofs and rules of inference in a randomized discrete mathematics assessment.">
+  <title>LogicLoop — Discrete Mathematics</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="shell">
+    <header class="site-header">
+      <a class="brand" href="#" id="brand-home" aria-label="LogicLoop briefing">
+        <span class="brand-mark" aria-hidden="true">ϟ</span>
+        <span class="brand-copy">
+          <span class="brand-name">LOGIC<span>LOOP</span></span>
+          <span class="brand-subtitle">Discrete mathematics · formal reasoning</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <button class="nav-button active" type="button" data-screen="briefing">Overview</button>
+        <button class="nav-button" type="button" data-screen="rules">Rule reference</button>
+        <button class="nav-button" type="button" data-screen="arena">Assessment</button>
+        <button class="nav-button" type="button" data-screen="history">History</button>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
+        <span class="theme-icon" id="theme-icon" aria-hidden="true">☼</span>
+        <span id="theme-label">Light mode</span>
+      </button>
+      <span class="season-tag">LOGIC &amp; PROOF</span>
+    </header>
+
+    <main>
+      <section class="screen active" id="briefing-screen" aria-labelledby="briefing-title">
+        <div class="briefing">
+          <div class="hero">
+            <span class="eyebrow">DISCRETE MATHEMATICS · 10 QUESTIONS</span>
+            <h1 id="briefing-title">Reasoning<br><em>with Proofs</em></h1>
+            <p class="hero-copy">Strengthen your command of formal logic through carefully structured proof problems. Each attempt presents the questions and answer choices in a new order.</p>
+            <div class="hero-actions">
+              <button class="button-primary" type="button" data-start-game>Begin assessment <span class="arrow" aria-hidden="true">→</span></button>
+              <button class="button-link" type="button" data-screen="rules">Review inference rules</button>
+            </div>
+            <p class="key-hint"><kbd>1</kbd>–<kbd>4</kbd> select an answer <span aria-hidden="true">·</span> <kbd>↵</kbd> continue after feedback</p>
+          </div>
+
+          <aside class="mission-card" aria-label="Learning overview">
+            <div class="mission-head">
+              <span class="micro-label">LEARNING OBJECTIVES</span>
+              <span class="difficulty"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span> PROOF PRACTICE</span>
+            </div>
+            <div class="orbit-stage" aria-hidden="true">
+              <span class="orbit outer"></span>
+              <span class="orbit"></span>
+              <span class="orbit-chip one">MP</span>
+              <span class="orbit-chip two">DS</span>
+              <span class="orbit-chip three">DM</span>
+              <div class="logic-core"><span>P → Q</span><span class="core-line"></span><strong>∴ Q</strong></div>
+            </div>
+            <div class="mission-stats">
+              <div class="mission-stat"><strong>10</strong><span>PROOF PROBLEMS</span></div>
+              <div class="mission-stat"><strong>FEEDBACK</strong><span>AFTER EACH RESPONSE</span></div>
+            </div>
+          </aside>
+        </div>
+        <div class="rule-strip" aria-label="Rules covered">
+          <strong>RULES COVERED</strong><span>MP</span><span>MT</span><span>HS</span><span>DS</span><span>DM</span><span>DN</span><span>Dist</span><span>Assoc</span><span>Comm</span>
+        </div>
+        <section class="creator-credits" aria-label="Project contributors">
+          <span class="micro-label">CONTRIBUTORS</span>
+          <ul class="creator-list">
+            <li>Rouigie Binauhan</li>
+            <li>Sean Levin Causaren</li>
+            <li>Emman Eugene Loyola</li>
+            <li>France Adrian Rosauro</li>
+            <li>Juan Miguel Sarwelas</li>
+          </ul>
+        </section>
+      </section>
+
+      <section class="screen" id="rules-screen" aria-labelledby="rules-title">
+        <div class="section-heading">
+          <span class="eyebrow">STUDY REFERENCE</span>
+          <h1 id="rules-title">Rules of inference</h1>
+          <p>Use these equivalences and inference rules to justify each transformation in a formal derivation. A valid proof applies each rule only when its premises are satisfied.</p>
+        </div>
+        <div class="rulebook-grid">
+          <article class="rule-card"><span class="rule-code">MP</span><div><strong>Modus Ponens</strong><p>P → Q; P; therefore Q.</p></div></article>
+          <article class="rule-card"><span class="rule-code">MT</span><div><strong>Modus Tollens</strong><p>P → Q; ¬Q; therefore ¬P.</p></div></article>
+          <article class="rule-card"><span class="rule-code">HS</span><div><strong>Hypothetical Syllogism</strong><p>P → Q; Q → R; therefore P → R.</p></div></article>
+          <article class="rule-card"><span class="rule-code">DS</span><div><strong>Disjunctive Syllogism</strong><p>P ∨ Q; ¬P; therefore Q.</p></div></article>
+          <article class="rule-card"><span class="rule-code">DM</span><div><strong>De Morgan’s Laws</strong><p>¬(P ∧ Q) ↔ (¬P ∨ ¬Q); ¬(P ∨ Q) ↔ (¬P ∧ ¬Q).</p></div></article>
+          <article class="rule-card"><span class="rule-code">DN</span><div><strong>Double Negation</strong><p>¬¬P is equivalent to P.</p></div></article>
+          <article class="rule-card"><span class="rule-code">Assoc</span><div><strong>Associative Law</strong><p>Regroup terms: P ∨ (Q ∨ R) ↔ (P ∨ Q) ∨ R.</p></div></article>
+          <article class="rule-card"><span class="rule-code">Comm</span><div><strong>Commutative Law</strong><p>Swap terms: P ∨ Q ↔ Q ∨ P.</p></div></article>
+          <article class="rule-card"><span class="rule-code">Dist</span><div><strong>Distributive Law</strong><p>P ∧ (Q ∨ R) ↔ (P ∧ Q) ∨ (P ∧ R).</p></div></article>
+          <article class="rule-card"><span class="rule-code">Simp</span><div><strong>Simplification</strong><p>From P ∧ Q, infer either P or Q.</p></div></article>
+          <article class="rule-card"><span class="rule-code">Add</span><div><strong>Addition</strong><p>From P, infer P ∨ Q.</p></div></article>
+          <article class="rule-card"><span class="rule-code">Tau</span><div><strong>Tautology</strong><p>P ∨ P is equivalent to P.</p></div></article>
+        </div>
+        <div class="rulebook-footer">
+          <span class="source-note">10 QUESTIONS · RANDOMIZED ON EACH ATTEMPT</span>
+          <button class="button-primary" type="button" data-start-game>Begin assessment <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="screen" id="arena-screen" aria-labelledby="question-title">
+        <div class="game-top">
+          <div class="challenge-track">
+            <div class="track-label"><span id="challenge-label">QUESTION 01</span><span id="question-count">1 / 10</span></div>
+            <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+          <div class="top-stat"><span>STREAK</span><strong id="streak-value">×0</strong></div>
+          <div class="top-stat"><span>XP</span><strong class="lime" id="xp-value">0</strong></div>
+        </div>
+        <div class="arena-layout">
+          <aside class="run-map" aria-label="Question progress">
+            <p class="run-map-title">QUESTION LIST</p>
+            <ol class="run-list" id="run-list"></ol>
+          </aside>
+          <div class="question-panel">
+            <div class="question-heading">
+              <div>
+                <span class="eyebrow">QUESTION</span>
+                <h2 id="question-title"></h2>
+              </div>
+              <div class="max-xp">+150<small>MAX POINTS</small></div>
+            </div>
+            <div class="proof-card">
+              <div class="given-block">
+                <span class="micro-label">GIVEN</span>
+                <div class="given-lines" id="given-lines"></div>
+              </div>
+              <div class="proof-divider" aria-hidden="true">∴</div>
+              <div class="conclusion-block">
+                <span class="micro-label" id="conclusion-label">REQUIRED CONCLUSION</span>
+                <strong id="conclusion"></strong>
+              </div>
+            </div>
+            <p class="selection-hint">Select the derivation or transformation that follows valid rules of inference.</p>
+            <div class="choices-grid" id="choices" role="group" aria-label="Answer choices"></div>
+            <div class="feedback" id="feedback" hidden aria-live="polite">
+              <span class="feedback-icon" id="feedback-icon" aria-hidden="true">!</span>
+              <div><strong id="feedback-title"></strong><p id="feedback-detail"></p></div>
+              <button class="button-light" type="button" id="next-button">Next question <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="results-screen" aria-labelledby="results-title">
+        <div class="results-wrap">
+          <div class="results-card">
+            <div class="result-emblem" aria-hidden="true">∴</div>
+            <span class="micro-label">ASSESSMENT SUMMARY</span>
+            <h1 id="results-title">Assessment complete</h1>
+            <p class="result-subtitle" id="result-subtitle">Review your results and revisit any proof rules that need further practice.</p>
+            <div class="final-score"><span>FINAL SCORE</span><strong id="final-xp">0</strong></div>
+            <div class="result-stats">
+              <div class="result-stat"><span>ACCURACY</span><strong id="accuracy-value">0%</strong></div>
+              <div class="result-stat"><span>BEST STREAK</span><strong id="best-streak-value">×0</strong></div>
+              <div class="result-stat"><span>CORRECT</span><strong id="correct-value">0/10</strong></div>
+            </div>
+            <div class="result-dots" id="result-dots" aria-label="Question results"></div>
+            <div class="result-actions">
+              <button class="button-primary" type="button" id="restart-button">New randomized attempt <span class="arrow" aria-hidden="true">↻</span></button>
+              <button class="button-link" type="button" data-screen="history">Review answer history</button>
+              <button class="button-link" type="button" data-screen="briefing">Return to overview</button>
+            </div>
+            <p class="history-save-status" id="history-save-status" role="status" aria-live="polite" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="history-screen" aria-labelledby="history-title">
+        <div class="section-heading history-heading">
+          <span class="eyebrow">PERSONAL STUDY RECORD</span>
+          <h1 id="history-title">Assessment history</h1>
+          <p>Review completed attempts, compare your progress, and revisit every missed proof with its correct derivation and explanation. History is saved in this browser on this device.</p>
+        </div>
+        <div class="history-summary" aria-label="Assessment history summary">
+          <div class="history-stat"><span>ATTEMPTS</span><strong id="history-attempt-count">0</strong></div>
+          <div class="history-stat"><span>AVERAGE ACCURACY</span><strong id="history-average-accuracy">—</strong></div>
+          <div class="history-stat"><span>BEST SCORE</span><strong id="history-best-score">—</strong></div>
+        </div>
+        <p class="history-message" id="history-message" role="status" aria-live="polite"></p>
+        <div class="history-empty" id="history-empty" hidden>
+          <span class="history-empty-mark" aria-hidden="true">∴</span>
+          <h2>No completed attempts yet</h2>
+          <p>Finish an assessment and it will appear here with your answers and the correct solutions.</p>
+          <button class="button-primary" type="button" data-start-game>Begin assessment <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+        <ol class="history-list" id="history-list" aria-label="Completed assessment attempts"></ol>
+        <section class="attempt-review" id="attempt-review" aria-labelledby="attempt-review-title" hidden>
+          <div class="attempt-review-heading">
+            <div>
+              <span class="eyebrow">ANSWER-BY-ANSWER REVIEW</span>
+              <h2 id="attempt-review-title">Attempt review</h2>
+              <p id="attempt-review-meta"></p>
+            </div>
+            <button class="button-light" type="button" id="return-to-history">Back to history</button>
+          </div>
+          <div class="review-key" aria-label="Review status key">
+            <span class="review-key-correct">Correct response</span>
+            <span class="review-key-incorrect">Your incorrect response</span>
+          </div>
+          <div class="review-questions" id="review-questions"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <button class="help-button" id="help-button" type="button" aria-label="Open assessment guidance">?</button>
+  <div class="help-overlay" id="help-overlay" hidden>
+    <section class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="help-dialog-head">
+        <h2 id="help-title">How to play</h2>
+        <button class="close-help" id="close-help" type="button" aria-label="Close help">×</button>
+      </div>
+      <p>Select the most rigorous derivation for each problem. After you respond, review the explanation before continuing; use the feedback to identify which inference rule justifies the conclusion.</p>
+      <p>Use the 1–4 keys to select an answer and press Enter to continue after feedback. Question order and answer positions are randomized for each attempt.</p>
+      <button class="button-primary" id="help-done" type="button">Got it</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
